@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const longitudeEl = document.getElementById("longitude");
   const accuracyEl = document.getElementById("accuracy");
 
-  const TIMEOUT_MS = 10000; // 10秒
+  const timeoutInput = document.getElementById("timeout-input");
 
   getLocationBtn.addEventListener("click", () => {
     // UIのリセット
@@ -23,9 +23,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const timeout = parseInt(timeoutInput.value) || 10000;
     const options = {
       enableHighAccuracy: true,
-      timeout: TIMEOUT_MS,
+      timeout: timeout,
       maximumAge: 0,
     };
 
@@ -60,8 +61,9 @@ document.addEventListener("DOMContentLoaded", () => {
         message = "位置情報が利用できません（ネットワークエラーなど）。";
         break;
       case error.TIMEOUT:
-        message =
-          "取得がタイムアウト（10秒）しました。通信環境の良い場所で再度お試しください。";
+        const t = parseInt(timeoutInput.value);
+        const displayTime = t < 1000 ? `${t}ms` : `${(t / 1000).toFixed(1)}秒`;
+        message = `取得がタイムアウト（${displayTime}）しました。通信環境の良い場所で再度お試しください。`;
         break;
       default:
         if (error.message) message = error.message;

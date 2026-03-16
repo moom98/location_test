@@ -22,6 +22,19 @@
         <h1>Location Finder</h1>
         <p class="subtitle">現在地の座標を取得します</p>
 
+        <div class="settings-container">
+          <div class="input-group">
+            <label for="timeout-input">タイムアウト (ms)</label>
+            <input
+              type="number"
+              id="timeout-input"
+              value="10000"
+              min="1"
+              step="1000"
+            />
+          </div>
+        </div>
+
         <div id="status-container" class="status-container">
           <p id="status-text">「位置情報を取得」ボタンを押してください</p>
         </div>
